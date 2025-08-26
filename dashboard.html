@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuraBooks - Dashboard</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Custom styles to complement Tailwind */
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc; /* slate-50 */
+      }
+      /* Custom scrollbar for a cleaner look */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9; /* slate-100 */
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1; /* slate-300 */
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8; /* slate-400 */
+      }
+      .sidebar-item-active {
+        background-color: #e0f2fe; /* sky-100 */
+        color: #0c4a6e; /* sky-900 */
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body class="flex h-screen overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside
+      id="sidebar"
+      class="w-64 bg-white border-r border-slate-200 flex flex-col transition-all duration-300 ease-in-out -translate-x-full sm:translate-x-0"
+    >
+      <!-- Logo -->
+      <div
+        class="flex items-center justify-center h-20 border-b border-slate-200"
+      >
+        <h1 class="text-2xl font-bold text-sky-800">AuraBooks</h1>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+        <a
+          href="#"
+          class="flex items-center px-4 py-2.5 rounded-lg sidebar-item-active"
+        >
+          <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>
+          Dashboard
+        </a>
+        <p
+          class="px-4 pt-4 pb-2 text-xs font-semibold text-slate-400 uppercase"
+        >
+          Accounting
+        </p>
+        <a
+          href="#"
+          class="flex items-center px-4 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+        >
+          <i data-lucide="file-text" class="w-5 h-5 mr-3"></i>
+          Invoices
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-4 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+        >
+          <i data-lucide="receipt" class="w-5 h-5 mr-3"></i>
+          Bills
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-4 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+        >
+          <i data-lucide="users" class="w-5 h-5 mr-3"></i>
+          Customers
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-4 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+        >
+          <i data-lucide="contact" class="w-5 h-5 mr-3"></i>
+          Vendors
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-4 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+        >
+          <i data-lucide="landmark" class="w-5 h-5 mr-3"></i>
+          Banking
+        </a>
+
+        <p
+          class="px-4 pt-4 pb-2 text-xs font-semibold text-slate-400 uppercase"
+        >
+          Modules
+        </p>
+        <a
+          href="#"
+          class="flex items-center px-4 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+        >
+          <i data-lucide="briefcase" class="w-5 h-5 mr-3"></i>
+          Projects
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-4 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+        >
+          <i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>
+          Reports
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-4 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+        >
+          <i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>
+          CRM
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-4 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+        >
+          <i data-lucide="package" class="w-5 h-5 mr-3"></i>
+          Inventory
+        </a>
+      </nav>
+
+      <!-- User Profile -->
+      <div class="p-4 border-t border-slate-200">
+        <div class="flex items-center">
+          <img
+            src="https://placehold.co/40x40/0ea5e9/ffffff?text=AV"
+            alt="User Avatar"
+            class="w-10 h-10 rounded-full"
+          />
+          <div class="ml-3">
+            <p class="text-sm font-semibold text-slate-700">Anika Sharma</p>
+            <p class="text-xs text-slate-500">Aura Solutions Inc.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-y-auto">
+      <!-- Header -->
+      <header
+        class="flex items-center justify-between h-20 px-6 bg-white border-b border-slate-200"
+      >
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="menu-toggle"
+          class="p-2 -ml-2 text-slate-600 rounded-md sm:hidden"
+        >
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Global Search Bar -->
+        <div class="relative hidden sm:block">
+          <i
+            data-lucide="search"
+            class="absolute w-5 h-5 text-slate-400 top-1/2 left-3 -translate-y-1/2"
+          ></i>
+          <input
+            type="text"
+            placeholder="Search transactions, customers, reports..."
+            class="w-96 pl-10 pr-4 py-2 text-sm bg-slate-100 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
+          />
+        </div>
+
+        <!-- Header Icons -->
+        <div class="flex items-center space-x-4">
+          <button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full">
+            <i data-lucide="bell" class="w-6 h-6"></i>
+          </button>
+          <button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full">
+            <i data-lucide="help-circle" class="w-6 h-6"></i>
+          </button>
+          <button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full">
+            <i data-lucide="settings" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <div class="flex-1 p-6 lg:p-8">
+        <h2 class="text-3xl font-bold text-slate-800">Welcome back, Anika!</h2>
+        <p class="mt-1 text-slate-500">
+          Here's your business snapshot for today.
+        </p>
+
+        <!-- KPI Widgets -->
+        <div class="grid grid-cols-1 gap-6 mt-8 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="p-6 bg-white border border-slate-200 rounded-xl">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-medium text-slate-500">Total Revenue</p>
+                <p class="mt-2 text-3xl font-bold text-slate-800">₹12,45,670</p>
+              </div>
+              <div class="p-2 text-green-600 bg-green-100 rounded-lg">
+                <i data-lucide="trending-up" class="w-6 h-6"></i>
+              </div>
+            </div>
+            <p class="mt-4 text-xs text-slate-500">+12.5% from last month</p>
+          </div>
+          <div class="p-6 bg-white border border-slate-200 rounded-xl">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-medium text-slate-500">Net Profit</p>
+                <p class="mt-2 text-3xl font-bold text-slate-800">₹3,12,980</p>
+              </div>
+              <div class="p-2 text-sky-600 bg-sky-100 rounded-lg">
+                <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+              </div>
+            </div>
+            <p class="mt-4 text-xs text-slate-500">+8.2% from last month</p>
+          </div>
+          <div class="p-6 bg-white border border-slate-200 rounded-xl">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-medium text-slate-500">
+                  Overdue Invoices
+                </p>
+                <p class="mt-2 text-3xl font-bold text-slate-800">₹88,400</p>
+              </div>
+              <div class="p-2 text-amber-600 bg-amber-100 rounded-lg">
+                <i data-lucide="alert-circle" class="w-6 h-6"></i>
+              </div>
+            </div>
+            <p class="mt-4 text-xs text-slate-500">Across 7 invoices</p>
+          </div>
+          <div class="p-6 bg-white border border-slate-200 rounded-xl">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-medium text-slate-500">Expenses</p>
+                <p class="mt-2 text-3xl font-bold text-slate-800">₹1,97,210</p>
+              </div>
+              <div class="p-2 text-red-600 bg-red-100 rounded-lg">
+                <i data-lucide="trending-down" class="w-6 h-6"></i>
+              </div>
+            </div>
+            <p class="mt-4 text-xs text-slate-500">-3.1% from last month</p>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid grid-cols-1 gap-6 mt-8 xl:grid-cols-5">
+          <div
+            class="p-6 bg-white border xl:col-span-3 border-slate-200 rounded-xl"
+          >
+            <h3 class="text-lg font-semibold text-slate-800">Cash Flow</h3>
+            <div class="mt-4 h-80">
+              <canvas id="cashFlowChart"></canvas>
+            </div>
+          </div>
+          <div
+            class="p-6 bg-white border xl:col-span-2 border-slate-200 rounded-xl"
+          >
+            <h3 class="text-lg font-semibold text-slate-800">
+              Expense Breakdown
+            </h3>
+            <div class="mt-4 h-80">
+              <canvas id="expenseChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Mobile Sidebar Toggle
+      const menuToggle = document.getElementById("menu-toggle");
+      const sidebar = document.getElementById("sidebar");
+      menuToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("-translate-x-full");
+      });
+
+      // --- Chart.js Implementation ---
+
+      // 1. Cash Flow Chart (Line)
+      const cashFlowCtx = document
+        .getElementById("cashFlowChart")
+        .getContext("2d");
+      const cashFlowChart = new Chart(cashFlowCtx, {
+        type: "line",
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
+          datasets: [
+            {
+              label: "Cash In",
+              data: [120000, 190000, 150000, 210000, 180000, 240000, 220000],
+              backgroundColor: "rgba(56, 189, 248, 0.1)",
+              borderColor: "#0284c7", // sky-600
+              borderWidth: 2,
+              fill: true,
+              tension: 0.4,
+            },
+            {
+              label: "Cash Out",
+              data: [80000, 110000, 90000, 150000, 130000, 160000, 140000],
+              backgroundColor: "rgba(248, 113, 113, 0.1)",
+              borderColor: "#dc2626", // red-600
+              borderWidth: 2,
+              fill: true,
+              tension: 0.4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function (value, index, values) {
+                  return "₹" + value / 1000 + "k";
+                },
+              },
+            },
+          },
+          plugins: {
+            legend: {
+              position: "top",
+            },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  let label = context.dataset.label || "";
+                  if (label) {
+                    label += ": ";
+                  }
+                  if (context.parsed.y !== null) {
+                    label += new Intl.NumberFormat("en-IN", {
+                      style: "currency",
+                      currency: "INR",
+                    }).format(context.parsed.y);
+                  }
+                  return label;
+                },
+              },
+            },
+          },
+        },
+      });
+
+      // 2. Expense Breakdown Chart (Doughnut)
+      const expenseCtx = document
+        .getElementById("expenseChart")
+        .getContext("2d");
+      const expenseChart = new Chart(expenseCtx, {
+        type: "doughnut",
+        data: {
+          labels: [
+            "Salaries",
+            "Marketing",
+            "Rent & Utilities",
+            "Software",
+            "Other",
+          ],
+          datasets: [
+            {
+              label: "Expenses",
+              data: [95000, 42000, 35000, 15210, 10000],
+              backgroundColor: [
+                "#0ea5e9", // sky-500
+                "#38bdf8", // sky-400
+                "#7dd3fc", // sky-300
+                "#bae6fd", // sky-200
+                "#e0f2fe", // sky-100
+              ],
+              borderColor: "#ffffff",
+              borderWidth: 2,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+            },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  let label = context.label || "";
+                  if (label) {
+                    label += ": ";
+                  }
+                  if (context.parsed !== null) {
+                    label += new Intl.NumberFormat("en-IN", {
+                      style: "currency",
+                      currency: "INR",
+                    }).format(context.parsed);
+                  }
+                  return label;
+                },
+              },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

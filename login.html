@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale-1.0" />
+    <title>AuraBooks - Login</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        /* New dynamic background */
+        background: linear-gradient(to right, #89cff0, #0052d4);
+        overflow: hidden;
+        position: relative;
+      }
+      
+      /* Decorative background shapes */
+      body::before {
+        content: '';
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: linear-gradient(to right, #ff8a00, #da1b60);
+        border-radius: 50%;
+        top: -50px;
+        left: -80px;
+        z-index: -1;
+      }
+      body::after {
+        content: '';
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: linear-gradient(to right, #36d1dc, #5b86e5);
+        border-radius: 50%;
+        bottom: -100px;
+        right: -150px;
+        z-index: -1;
+      }
+      
+      /* Glassmorphism effect for the container */
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      
+      /* Style for input fields to match */
+      .input-glass {
+        background: rgba(255, 255, 255, 0.2) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        color: #0f172a; /* slate-900, for typed text */
+      }
+      .input-glass::placeholder {
+        color: #334155; /* slate-700, for placeholder */
+      }
+      
+      /* Text shadow for better readability on complex backgrounds */
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .overlay-text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+      }
+      
+      /* --- Animation Logic --- */
+      .sign-in-container { z-index: 2; }
+      .sign-up-container { opacity: 0; z-index: 1; }
+      .overlay-container { z-index: 100; }
+
+      .container.active .sign-in-container {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      .container.active .sign-up-container {
+        transform: translateX(100%);
+        opacity: 1;
+        z-index: 5;
+        animation: show 0.6s;
+      }
+      .container.active .overlay-container {
+        transform: translateX(-100%);
+      }
+      .container.active .overlay {
+        transform: translateX(50%);
+      }
+      .container.active .overlay-left {
+        transform: translateX(0);
+      }
+      .container.active .overlay-right {
+        transform: translateX(20%);
+      }
+
+      @keyframes show {
+        0%, 49.99% { opacity: 0; z-index: 1; }
+        50%, 100% { opacity: 1; z-index: 5; }
+      }
+    </style>
+  </head>
+  <body class="flex justify-center items-center min-h-screen">
+    <div
+      id="container"
+      class="container glass-effect relative rounded-2xl shadow-2xl w-full max-w-4xl min-h-[520px] overflow-hidden"
+    >
+      <!-- Sign Up Form -->
+      <div
+        class="sign-up-container absolute top-0 left-0 h-full w-1/2 transition-all duration-700 ease-in-out"
+      >
+        <div class="h-full flex flex-col justify-center items-center px-12 text-center">
+          <h1 class="text-3xl font-bold text-slate-900 mb-4 text-shadow">Create Account</h1>
+          <div class="flex my-4">
+             <a href="http://127.0.0.1:8000/accounts/google/login/" class="social-icon h-10 w-10 flex items-center justify-center border border-slate-300 rounded-full mx-2 text-slate-600 hover:bg-white/30 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.574l6.19,5.238C39.901,36.625,44,30.636,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path></svg>
+            </a>
+            <a href="http://127.0.0.1:8000/accounts/facebook/login/" class="social-icon h-10 w-10 flex items-center justify-center border border-slate-300 rounded-full mx-2 text-slate-600 hover:bg-white/30 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 48 48"><path fill="#039be5" d="M24 5A19 19 0 1 0 24 43A19 19 0 1 0 24 5Z"></path><path fill="#fff" d="M26.572,29.036h4.917l0.772-4.995h-5.69v-2.73c0-2.075,0.678-3.915,2.619-3.915h3.119v-4.359c-0.548-0.074-1.707-0.236-3.897-0.236c-4.573,0-7.254,2.415-7.254,7.917v3.323h-4.701v4.995h4.701v13.729C22.089,42.905,23.032,43,24,43c0.875,0,1.729-0.08,2.572-0.194V29.036z"></path></svg>
+            </a>
+          </div>
+          <span class="text-sm text-slate-700 mb-4 font-medium">or use your email for registration</span>
+          <input id="signup-name" type="text" placeholder="Name" class="input-glass rounded-lg w-full py-2.5 px-4 mb-2 focus:outline-none focus:ring-2 focus:ring-white/50"/>
+          <input id="signup-email" type="email" placeholder="Email" class="input-glass rounded-lg w-full py-2.5 px-4 mb-2 focus:outline-none focus:ring-2 focus:ring-white/50"/>
+          <input id="signup-password" type="password" placeholder="Password" class="input-glass rounded-lg w-full py-2.5 px-4 mb-4 focus:outline-none focus:ring-2 focus:ring-white/50"/>
+          <button id="signup-button" class="bg-sky-700 text-white font-bold uppercase text-sm py-3 px-12 rounded-lg hover:bg-sky-800 transition-colors shadow-lg">Sign Up</button>
+          <p id="signup-message" class="text-sm mt-3 h-4 font-semibold"></p>
+        </div>
+      </div>
+
+      <!-- Sign In Form -->
+      <div
+        class="sign-in-container absolute top-0 left-0 h-full w-1/2 transition-all duration-700 ease-in-out"
+      >
+        <div class="h-full flex flex-col justify-center items-center px-12 text-center">
+          <h1 class="text-3xl font-bold text-slate-900 mb-4 text-shadow">Sign In</h1>
+          <div class="flex my-4">
+             <a href="http://127.0.0.1:8000/accounts/google/login/" class="social-icon h-10 w-10 flex items-center justify-center border border-slate-300 rounded-full mx-2 text-slate-600 hover:bg-white/30 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.574l6.19,5.238C39.901,36.625,44,30.636,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path></svg>
+            </a>
+            <a href="http://127.0.0.1:8000/accounts/facebook/login/" class="social-icon h-10 w-10 flex items-center justify-center border border-slate-300 rounded-full mx-2 text-slate-600 hover:bg-white/30 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 48 48"><path fill="#039be5" d="M24 5A19 19 0 1 0 24 43A19 19 0 1 0 24 5Z"></path><path fill="#fff" d="M26.572,29.036h4.917l0.772-4.995h-5.69v-2.73c0-2.075,0.678-3.915,2.619-3.915h3.119v-4.359c-0.548-0.074-1.707-0.236-3.897-0.236c-4.573,0-7.254,2.415-7.254,7.917v3.323h-4.701v4.995h4.701v13.729C22.089,42.905,23.032,43,24,43c0.875,0,1.729-0.08,2.572-0.194V29.036z"></path></svg>
+            </a>
+          </div>
+          <span class="text-sm text-slate-700 mb-4 font-medium">or use your email account</span>
+          <input id="signin-email" type="email" placeholder="Email" class="input-glass rounded-lg w-full py-2.5 px-4 mb-2 focus:outline-none focus:ring-2 focus:ring-white/50"/>
+          <input id="signin-password" type="password" placeholder="Password" class="input-glass rounded-lg w-full py-2.5 px-4 mb-4 focus:outline-none focus:ring-2 focus:ring-white/50"/>
+          <a href="#" class="text-sm text-slate-700 hover:text-sky-700 mb-4 font-medium">Forgot your password?</a>
+          <button id="signin-button" class="bg-sky-700 text-white font-bold uppercase text-sm py-3 px-12 rounded-lg hover:bg-sky-800 transition-colors shadow-lg">Sign In</button>
+           <p id="signin-message" class="text-sm mt-3 h-4 font-semibold"></p>
+        </div>
+      </div>
+
+      <!-- Overlay -->
+      <div
+        class="overlay-container absolute top-0 left-1/2 w-1/2 h-full overflow-hidden transition-all duration-700 ease-in-out"
+      >
+        <div
+          class="overlay glass-effect relative -left-full h-full w-[200%] text-white transform transition-all duration-700 ease-in-out"
+        >
+          <!-- Left Overlay Panel -->
+          <div
+            class="overlay-left overlay-panel absolute top-0 h-full w-1/2 flex justify-center items-center flex-col text-center px-10 transform transition-all duration-700 ease-in-out -translate-x-[20%]"
+          >
+            <h1 class="text-3xl font-bold overlay-text-shadow">Welcome Back!</h1>
+            <p class="text-sm mt-4 mb-6 overlay-text-shadow">
+              To keep connected with us please login with your personal info
+            </p>
+            <button id="login" class="bg-transparent border border-white font-bold uppercase text-sm py-3 px-12 rounded-lg hover:bg-white hover:text-sky-800 transition-colors">
+              Sign In
+            </button>
+          </div>
+          <!-- Right Overlay Panel -->
+          <div
+            class="overlay-right overlay-panel absolute top-0 right-0 h-full w-1/2 flex justify-center items-center flex-col text-center px-10 transform transition-all duration-700 ease-in-out"
+          >
+            <h1 class="text-3xl font-bold overlay-text-shadow">Hello, Friend!</h1>
+            <p class="text-sm mt-4 mb-6 overlay-text-shadow">
+              Enter your personal details and start your journey with us
+            </p>
+            <button id="register" class="bg-transparent border border-white font-bold uppercase text-sm py-3 px-12 rounded-lg hover:bg-white hover:text-sky-800 transition-colors">
+              Sign Up
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
